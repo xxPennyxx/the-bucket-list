@@ -81,4 +81,3 @@ pip install Flask Flask-Bootstrap WTForms Flask-WTF Werkzeug
 * Animations and styling can be customized in the `static/` folder and `base.html`.
 * All fields are required when adding a new place, and URLs are validated automatically.
 
-```
