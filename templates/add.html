@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% from 'bootstrap5/form.html' import render_form %}
+
+{% block title %}Add A New Place{% endblock %}
+{% block content %}
+<style>
+  /* ===== Background Styling ===== */
+  body {
+    background: url("https://images.pexels.com/photos/25189815/pexels-photo-25189815.jpeg") no-repeat center center/cover;
+    min-height: 100vh;
+    background-attachment: fixed;
+    color: white;
+  }
+
+  /* ===== Overlay for better readability ===== */
+  .bg-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 0;
+  }
+
+  /* ===== Container content ===== */
+  .content-wrapper {
+    position: relative;
+    z-index: 2;
+    padding: 5rem 2rem;
+    animation: fadeIn 0.5s ease-out;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* ===== Heading styling ===== */
+  h1 {
+    font-weight: 800;
+    font-size: 3rem;
+    text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.8);
+    margin-bottom: 2rem;
+    letter-spacing: 1px;
+    text-align: center;
+    animation: slideDown 0.5s ease-out;
+  }
+
+  /* ===== Form card styling ===== */
+  .form-card {
+    background: rgba(20, 20, 20, 0.85);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 600px;
+    animation: slideUp 1.5s ease-out;
+  }
+
+  /* ===== Buttons ===== */
+  .btn {
+    font-weight: 600;
+    padding: 0.75rem 2rem;
+  }
+
+  /* ===== Links ===== */
+  a.btn:hover {
+    text-decoration: none !important;
+  }
+
+  /* ===== Animations ===== */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    h1 {
+      font-size: 2rem;
+    }
+    .form-card {
+      padding: 1.5rem;
+    }
+  }
+</style>
+
+<div class="bg-overlay"></div>
+
+<div class="content-wrapper">
+  <div class="form-card">
+    <h1>Add a New Place</h1>
+    {{ render_form(form, novalidate=True) }}
+
+    <p class="text-center mt-4">
+      <a
+        class="btn btn-warning btn-lg shadow"
+        href="{{ url_for('places') }}"
+        role="button"
+      >
+        See all places
+      </a>
+    </p>
+  </div>
+</div>
+{% endblock %}

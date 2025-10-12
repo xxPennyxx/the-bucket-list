@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+{% block title %}All Places{% endblock %}
+
+{% block content %}
+<style>
+  body {
+    background: url("https://images.pexels.com/photos/1307698/pexels-photo-1307698.jpeg") no-repeat center center/cover;
+    min-height: 100vh;
+    background-attachment: fixed;
+    color: white;
+  }
+
+  a.hello:hover{
+    text-decoration: none !important;
+  }
+
+  .table a:hover {
+  color: #bcbbb9;  
+}
+
+  .bg-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 0;
+  }
+
+  /* ===== Container content ===== */
+  .content-wrapper {
+    position: relative;
+    z-index: 2;
+    padding: 5rem 2rem;
+    text-align: center;
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  /* ===== Heading styling ===== */
+  h1 {
+    font-weight: 800;
+    font-size: 3.5rem;
+    text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.8);
+    margin-bottom: 2.5rem;
+    letter-spacing: 1px;
+    animation: slideDown 0.5s ease-out;
+  }
+
+  /* ===== Table styling ===== */
+  table {
+    background: rgba(20, 20, 20, 0.8);
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 0 auto;
+    width: 85%;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.5);
+    animation: slideUp 1.5s ease-out;
+  }
+
+  th {
+    color: rgba(255, 209, 102, 0.15);
+    background-color: #ffd166;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1rem 1.5rem;
+    border-bottom: 2px solid rgba(255, 209, 102, 0.4);
+  }
+
+  td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  tr:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transition: background-color 0.3s;
+  }
+
+  a {
+    color: #ffd166;
+    font-weight: 600;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .btn {
+    font-weight: 600;
+    padding: 0.75rem 2rem;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    table {
+      width: 100%;
+      font-size: 0.9rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+    }
+  }
+</style>
+
+<div class="bg-overlay"></div>
+
+<div class="content-wrapper">
+  <div class="container">
+    <h1>All Places</h1>
+
+    <div class="table-responsive">
+      <table class="table text-white">
+        <thead>
+          <tr>
+            {% for header in places[0] %}
+              <th>{{ header }}</th>
+            {% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in places[1:] %}
+          <tr>
+            {% for item in row %}
+              {% if item[0:4] == "http" %}
+              <td><a href="{{ item }}" target="_blank">Maps Link</a></td>
+              {% else %}
+              <td>{{ item }}</td>
+              {% endif %}
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      <a class="btn btn-secondary btn-lg mt-4 shadow hello" href="{{ url_for('add') }}">
+        Add new place
+      </a> <br>
+      <a class="btn btn-warning btn-lg mt-4 shadow hello" href="{{ url_for('home') }}">
+        Return to index page
+      </a>
+    </p>
+  </div>
+</div>
+{% endblock %}
